@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heer Jadav — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --blush: #f2c4b0;
+      --rose: #d4736a;
+      --deep: #2b1a1a;
+      --lilac: #c9b8d8;
+      --sage: #a8c5b5;
+      --gold: #d4a24c;
+      --ink: #3d2b2b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--rose);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, background 0.2s;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--rose);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, opacity 0.3s;
+      opacity: 0.6;
+    }
+
+    /* ── Floating Petals BG ── */
+    .petals-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      width: 10px; height: 14px;
+      border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+      opacity: 0.18;
+      animation: floatPetal linear infinite;
+    }
+
+    @keyframes floatPetal {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.18; }
+      90%  { opacity: 0.14; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px 24px;
+      overflow: hidden;
+    }
+
+    .hero-deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hdc1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #f2c4b0 0%, transparent 70%);
+      top: -80px; right: -120px;
+      animation: driftA 9s ease-in-out infinite alternate;
+    }
+    .hdc2 {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #c9b8d8 0%, transparent 70%);
+      bottom: 40px; left: -60px;
+      animation: driftB 11s ease-in-out infinite alternate;
+    }
+    .hdc3 {
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, #a8c5b5 0%, transparent 70%);
+      top: 30%; left: 12%;
+      animation: driftA 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px,-20px) scale(1.06); }
+    }
+    @keyframes driftB {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(-20px,30px) scale(1.04); }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      text-align: center; max-width: 780px;
+    }
+
+    .hero-tag {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem; color: var(--rose);
+      letter-spacing: 0.04em;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--deep);
+      position: relative; display: inline-block;
+      opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-name span {
+      color: var(--rose);
+      display: inline-block;
+      animation: wobble 4s 1.5s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%,100% { transform: rotate(-1deg); }
+      50%      { transform: rotate(1.5deg); }
+    }
+
+    .hero-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem; color: var(--ink);
+      opacity: 0.65; margin-top: 12px; letter-spacing: 0.06em;
+      text-transform: uppercase; font-weight: 500;
+      opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+    }
+
+    .hero-divider {
+      width: 60px; height: 2px;
+      background: var(--gold);
+      margin: 28px auto;
+      opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .hero-intro {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--ink); opacity: 0.75;
+      max-width: 560px; margin: 0 auto;
+      line-height: 1.6;
+      opacity: 0; animation: fadeUp 0.9s 1s forwards;
+    }
+
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-top: 36px;
+      opacity: 0; animation: fadeUp 0.9s 1.2s forwards;
+    }
+
+    .chip {
+      padding: 7px 18px;
+      border-radius: 99px;
+      font-size: 0.85rem; font-weight: 500;
+      border: 1.5px solid;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .chip:hover { transform: translateY(-3px) scale(1.04); }
+    .chip-rose   { background: #fdf1ee; border-color: var(--rose);  color: var(--rose); }
+    .chip-lilac  { background: #f5f0fa; border-color: var(--lilac); color: #7a5fa0; }
+    .chip-sage   { background: #eef5f1; border-color: var(--sage);  color: #4a7d68; }
+    .chip-gold   { background: #fdf6e3; border-color: var(--gold);  color: #a07030; }
+
+    /* ── Section shared ── */
+    section {
+      position: relative; z-index: 1;
+      padding: 80px 24px;
+    }
+
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem; color: var(--rose);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 8px; display: block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; color: var(--deep);
+      line-height: 1.15;
+    }
+
+    .section-line {
+      width: 48px; height: 3px;
+      background: var(--gold);
+      margin: 18px 0 36px;
+      border-radius: 2px;
+    }
+
+    /* ── About Grid ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 4px 24px rgba(43,26,26,0.07);
+      border: 1px solid rgba(212,115,106,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: 20px 20px 0 0;
+    }
+    .about-card.rose::before  { background: var(--rose); }
+    .about-card.lilac::before { background: var(--lilac); }
+    .about-card.sage::before  { background: var(--sage); }
+    .about-card.gold::before  { background: var(--gold); }
+
+    .about-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(43,26,26,0.13); }
+
+    .about-card-icon { font-size: 2rem; margin-bottom: 10px; }
+    .about-card-label {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: #aaa; font-weight: 600; margin-bottom: 4px;
+    }
+    .about-card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: var(--deep);
+    }
+    .about-card-sub {
+      font-size: 0.82rem; color: #888; margin-top: 4px;
+    }
+
+    /* ── Stats Bar ── */
+    .stats-row {
+      display: flex; flex-wrap: wrap; gap: 28px;
+      margin-top: 40px;
+    }
+
+    .stat-block { flex: 1; min-width: 150px; }
+    .stat-label {
+      font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: #aaa; margin-bottom: 8px;
+    }
+    .stat-bar-wrap {
+      background: #ede8e2; border-radius: 99px;
+      height: 8px; overflow: hidden;
+    }
+    .stat-bar {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .stat-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--deep); margin-top: 6px;
+    }
+
+    /* ── Interests ── */
+    .interests-bg {
+      background: linear-gradient(135deg, #fdf6ec 0%, #f5eef8 50%, #eef5f1 100%);
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .interest-card {
+      border-radius: 24px;
+      padding: 36px 28px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s;
+      cursor: default;
+    }
+    .interest-card:hover { transform: translateY(-8px) rotate(-0.5deg); }
+
+    .interest-card.art {
+      background: linear-gradient(145deg, #fdf1ee, #f9ddd7);
+      border: 1px solid #f2c4b0;
+    }
+    .interest-card.ai {
+      background: linear-gradient(145deg, #f3eefa, #e8dcf5);
+      border: 1px solid #c9b8d8;
+    }
+    .interest-card.draw {
+      background: linear-gradient(145deg, #eef5f1, #daeee5);
+      border: 1px solid #a8c5b5;
+    }
+
+    .interest-icon {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+      display: block;
+      animation: iconBob 3s ease-in-out infinite;
+    }
+    @keyframes iconBob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .interest-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--deep);
+      margin-bottom: 8px;
+    }
+    .interest-desc {
+      font-size: 0.9rem; color: #666; line-height: 1.6;
+    }
+
+    .interest-card .deco-blob {
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      bottom: -40px; right: -30px;
+      opacity: 0.12;
+    }
+    .art .deco-blob  { background: var(--rose); }
+    .ai  .deco-blob  { background: var(--lilac); }
+    .draw .deco-blob { background: var(--sage); }
+
+    /* ── Achievements ── */
+    .achievements-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .ach-item {
+      display: flex; align-items: flex-start; gap: 20px;
+      background: white; border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 16px rgba(43,26,26,0.06);
+      border-left: 4px solid var(--gold);
+      transition: transform 0.2s;
+    }
+    .ach-item:hover { transform: translateX(6px); }
+
+    .ach-icon {
+      font-size: 2.2rem; flex-shrink: 0;
+      width: 56px; height: 56px;
+      background: #fdf6e3;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ach-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--deep);
+      margin-bottom: 4px;
+    }
+    .ach-desc { font-size: 0.88rem; color: #888; line-height: 1.5; }
+
+    /* ── Quote Banner ── */
+    .quote-banner {
+      background: var(--deep);
+      padding: 80px 32px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .quote-banner::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 28rem; line-height: 1;
+      color: rgba(255,255,255,0.03);
+      position: absolute; top: -60px; left: -40px;
+      pointer-events: none; user-select: none;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 400; font-style: italic;
+      color: var(--cream);
+      max-width: 700px; margin: 0 auto;
+      line-height: 1.55; position: relative; z-index: 1;
+    }
+    .quote-attr {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem; color: var(--gold);
+      margin-top: 20px; display: block;
+    }
+
+    /* ── Goals Section ── */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 20px;
+    }
+
+    .goal-card {
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      border: 1.5px dashed;
+      transition: border-style 0.3s, transform 0.3s;
+      position: relative;
+    }
+    .goal-card:hover { border-style: solid; transform: scale(1.03); }
+
+    .goal-card.g1 { border-color: var(--rose);  background: #fdf1ee; }
+    .goal-card.g2 { border-color: var(--lilac); background: #f5f0fa; }
+    .goal-card.g3 { border-color: var(--sage);  background: #eef5f1; }
+    .goal-card.g4 { border-color: var(--gold);  background: #fdf6e3; }
+
+    .goal-emoji { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+    .goal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--deep);
+      margin-bottom: 6px;
+    }
+    .goal-desc { font-size: 0.82rem; color: #777; line-height: 1.5; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--cream);
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(212,115,106,0.15);
+      position: relative; z-index: 1;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--deep);
+    }
+    .footer-tagline {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem; color: var(--rose);
+      margin-top: 6px;
+    }
+    .footer-copy {
+      font-size: 0.75rem; color: #bbb;
+      margin-top: 20px;
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Decorative scribble line ── */
+    .scribble {
+      display: block; width: 180px; height: 24px;
+      margin: 0 auto 32px;
+      opacity: 0.3;
+    }
+
+    /* ── Responsive ── */
+    @media(max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row  { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Floating petals -->
+<div class="petals-bg" id="petalsBg"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-deco-circle hdc1"></div>
+  <div class="hero-deco-circle hdc2"></div>
+  <div class="hero-deco-circle hdc3"></div>
+
+  <div class="hero-inner">
+    <p class="hero-tag">✦ Portfolio 2025 ✦</p>
+    <h1 class="hero-name">Heer <span>Jadav</span></h1>
+    <p class="hero-subtitle">Artist · Creator · Innovator</p>
+    <div class="hero-divider"></div>
+    <p class="hero-intro">
+      A 15-year-old soul who paints dreams with brushes,<br>and sculpts the future with curiosity & code.
+    </p>
+    <div class="hero-chips">
+      <span class="chip chip-rose">🎨 Art & Craft</span>
+      <span class="chip chip-lilac">🤖 Artificial Intelligence</span>
+      <span class="chip chip-sage">✏️ Drawing</span>
+      <span class="chip chip-gold">📚 SSC Board</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section>
+  <div class="section-inner">
+    <span class="section-label reveal">About Me</span>
+    <h2 class="section-title reveal">A glimpse into<br>my world</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="about-grid">
+      <div class="about-card rose reveal">
+        <div class="about-card-icon">🌸</div>
+        <div class="about-card-label">Name</div>
+        <div class="about-card-value">Heer Jadav</div>
+        <div class="about-card-sub">She / Her</div>
+      </div>
+      <div class="about-card lilac reveal">
+        <div class="about-card-icon">🎂</div>
+        <div class="about-card-label">Age</div>
+        <div class="about-card-value">15 Years</div>
+        <div class="about-card-sub">Young & Ambitious</div>
+      </div>
+      <div class="about-card sage reveal">
+        <div class="about-card-icon">🏫</div>
+        <div class="about-card-label">Education</div>
+        <div class="about-card-value">SSC Board</div>
+        <div class="about-card-sub">Grade 10 Student</div>
+      </div>
+      <div class="about-card gold reveal">
+        <div class="about-card-icon">💡</div>
+        <div class="about-card-label">Personality</div>
+        <div class="about-card-value">Innovative</div>
+        <div class="about-card-sub">Always Learning</div>
+      </div>
+    </div>
+
+    <!-- Academic Progress -->
+    <div class="stats-row reveal" style="margin-top:52px;">
+      <div>
+        <span class="section-label" style="font-family:'DM Sans';font-size:0.8rem;">Academic Journey</span>
+        <h2 class="section-title" style="font-size:1.8rem;">Growing Every Day</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="stats-row reveal" id="statsRow">
+      <div class="stat-block">
+        <div class="stat-label">Prelims Score</div>
+        <div class="stat-bar-wrap"><div class="stat-bar" data-w="65" style="background: linear-gradient(90deg, var(--rose), var(--blush));"></div></div>
+        <div class="stat-pct">65%</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Board Expected</div>
+        <div class="stat-bar-wrap"><div class="stat-bar" data-w="87" style="background: linear-gradient(90deg, var(--gold), #e8c57a);"></div></div>
+        <div class="stat-pct">87%+</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Growth Potential</div>
+        <div class="stat-bar-wrap"><div class="stat-bar" data-w="95" style="background: linear-gradient(90deg, var(--sage), #c5e0d5);"></div></div>
+        <div class="stat-pct">🚀 High</div>
+      </div>
+    </div>
+
+    <p class="reveal" style="margin-top:24px; font-family:'Caveat',cursive; font-size:1.1rem; color:#888; text-align:center;">
+      ✨ A 22-point leap from Prelims to Boards — that's dedication in action!
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ INTERESTS ══════════ -->
+<section class="interests-bg">
+  <div class="section-inner">
+    <span class="section-label reveal">Passions</span>
+    <h2 class="section-title reveal">What makes my<br>heart dance</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="interests-grid">
+      <div class="interest-card art reveal">
+        <div class="deco-blob"></div>
+        <span class="interest-icon" style="animation-delay:0s;">🎨</span>
+        <div class="interest-title">Art & Craft</div>
+        <p class="interest-desc">From paper quilling to clay sculpting, Heer transforms raw materials into expressions of emotion. Every craft tells a story only she can narrate.</p>
+      </div>
+      <div class="interest-card ai reveal">
+        <div class="deco-blob"></div>
+        <span class="interest-icon" style="animation-delay:0.5s;">🤖</span>
+        <div class="interest-title">Artificial Intelligence</div>
+        <p class="interest-desc">Fascinated by the intersection of human creativity and machine intelligence. Heer explores how AI can amplify artistic expression and solve real-world problems.</p>
+      </div>
+      <div class="interest-card draw reveal">
+        <div class="deco-blob"></div>
+        <span class="interest-icon" style="animation-delay:1s;">✏️</span>
+        <div class="interest-title">Drawing</div>
+        <p class="interest-desc">Sketchbooks are her diaries. From portraits to abstract patterns, her pencil captures moments the camera misses — the feeling, not just the image.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACHIEVEMENTS ══════════ -->
+<section>
+  <div class="section-inner">
+    <span class="section-label reveal">Honours</span>
+    <h2 class="section-title reveal">Milestones I'm<br>proud of</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="achievements-list">
+      <div class="ach-item reveal">
+        <div class="ach-icon">🏅</div>
+        <div>
+          <div class="ach-title">School Certificates</div>
+          <div class="ach-desc">Recognised for excellence and consistent participation across academics and co-curricular activities at school level.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-icon">🥇</div>
+        <div>
+          <div class="ach-title">Medals & Awards</div>
+          <div class="ach-desc">Awarded medals for outstanding performance in creative competitions, showcasing skill and originality.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-icon">🌟</div>
+        <div>
+          <div class="ach-title">School Report — "Innovative & Always Learning"</div>
+          <div class="ach-desc">Teachers describe Heer as a naturally curious, innovative child who brings fresh perspectives and a genuine love of learning to every classroom.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-icon">📈</div>
+        <div>
+          <div class="ach-title">Academic Improvement — 65% → 87%+</div>
+          <div class="ach-desc">Demonstrated remarkable dedication and growth between Prelims and Board examinations, reflecting resilience and hard work.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-icon">🎨</div>
+        <div>
+          <div class="ach-title">Art Showcases & Exhibitions</div>
+          <div class="ach-desc">Participated in school art exhibitions, presenting original artworks that received appreciation from peers and faculty alike.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ QUOTE ══════════ -->
+<div class="quote-banner reveal">
+  <p class="quote-text">
+    "She doesn't just create art — she breathes life into ideas, one brushstroke and one algorithm at a time."
+  </p>
+  <span class="quote-attr">— School Teacher's Note</span>
+</div>
+
+<!-- ══════════ GOALS ══════════ -->
+<section>
+  <div class="section-inner">
+    <span class="section-label reveal">Looking Ahead</span>
+    <h2 class="section-title reveal">Dreams on<br>the horizon</h2>
+    <div class="section-line reveal"></div>
+
+    <div class="goals-grid">
+      <div class="goal-card g1 reveal">
+        <span class="goal-emoji">🎓</span>
+        <div class="goal-title">Score 87%+ in Boards</div>
+        <div class="goal-desc">Crush the SSC Board exams with hard work, consistency, and smart preparation.</div>
+      </div>
+      <div class="goal-card g2 reveal">
+        <span class="goal-emoji">🤖</span>
+        <div class="goal-title">Explore AI & Design</div>
+        <div class="goal-desc">Blend art with technology — pursue AI-driven design, creative coding, or digital art.</div>
+      </div>
+      <div class="goal-card g3 reveal">
+        <span class="goal-emoji">🖼️</span>
+        <div class="goal-title">First Solo Art Show</div>
+        <div class="goal-desc">Curate and display original artworks in a personal exhibition for the community.</div>
+      </div>
+      <div class="goal-card g4 reveal">
+        <span class="goal-emoji">🌍</span>
+        <div class="goal-title">Impact Through Creativity</div>
+        <div class="goal-desc">Use art and AI to make a meaningful difference — in education, expression, and beyond.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-name">Heer Jadav</div>
+  <div class="footer-tagline">Artist · Thinker · Dreamer ✦ Age 15</div>
+  <div class="footer-copy">Crafted with 🌸 creativity & passion · 2025</div>
+</footer>
+
+<script>
+  /* ── Cursor ── */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    }, 60);
+  });
+
+  /* ── Petals ── */
+  const petalColors = ['#f2c4b0','#c9b8d8','#a8c5b5','#d4a24c','#d4736a'];
+  const petalsBg = document.getElementById('petalsBg');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+      animation-duration:${6 + Math.random()*10}s;
+      animation-delay:${Math.random()*10}s;
+      width:${8+Math.random()*10}px;
+      height:${10+Math.random()*14}px;
+      transform:rotate(${Math.random()*360}deg);
+    `;
+    petalsBg.appendChild(p);
+  }
+
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  /* ── Stat bars ── */
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.stat-bar').forEach(bar => {
+          bar.style.width = bar.dataset.w + '%';
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const statsRow = document.getElementById('statsRow');
+  if (statsRow) barObs.observe(statsRow);
+</script>
+</body>
+</html>
